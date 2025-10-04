@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="upload-section">
+    <h2>Upload or Capture School ID Image</h2>
+    <form id="uploadForm" enctype="multipart/form-data">
+        <div class="file-input-container">
+            <input type="file" id="fileInput" accept="image/*">
+            <label for="fileInput" class="file-label">Choose ID Image</label>
+        </div>
+        <button type="submit" class="predict-btn">Analyze ID</button>
+    </form>
+    <div class="camera-section">
+        <button id="cameraBtn" class="predict-btn">Capture from Camera</button>
+        <div id="cameraPreview" style="display:none;">
+            <video id="video" width="320" height="240" autoplay></video>
+            <button id="captureBtn" class="predict-btn">Capture</button>
+            <canvas id="canvas" width="320" height="240" style="display:none;"></canvas>
+        </div>
+    </div>
+</div>
+
+<div class="result-section" id="resultSection" style="display: none;">
+    <h2>Analysis Result</h2>
+    <div id="resultContent"></div>
+</div>
+
+<div class="info-section">
+    <h3>Detection Features:</h3>
+    <ul>
+        <li>Pattern Recognition</li>
+        <li>Edge Sharpness Analysis</li>
+        <li>Color Consistency</li>
+        <li>Print Quality Assessment</li>
+        <li>Reference Comparison</li>
+    </ul>
+</div>
+
+<div class="loading" id="loadingSection" style="display: none;">
+    <div class="spinner"></div>
+    <p>Analyzing ID...</p>
+</div>
+{% endblock %}
